@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+        <style>
+      body {
+      margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;   /* horizontal center */
+        align-items: center;       /* vertical center */
+        background: #11b708;
+        font-family: Arial, sans-serif;
+        }
+        
+    </style>
+    <h2>Login Form</h2>
+    {% if message %}
+        <ul>
+            {% for msg in message %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <form method="post" action="">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br><br>
+            <input type="submit" value="Login">
+            </form>
+</body>
+</html>
